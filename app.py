@@ -14,7 +14,7 @@ PATH_URL_CSV   = "Gerzenys_data.csv"  # URL Data (Green)
 PATH_STORE_CSV = "Gerzeny_store.csv"                          # Store Data (Blue)
 
 # ---------------- Page config & style ----------------
-st.set_page_config(page_title="Gerzeny's Data — URL (Green) & Store (Blue)", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="Gerzeny's Data", page_icon="🌍", layout="wide")
 st.markdown("""
 <style>
 .main-header{font-size:2.0rem;color:#1f77b4;text-align:center;margin:.25rem 0 .75rem;}
@@ -152,8 +152,8 @@ def main():
 
     st.markdown(
         f"<div class='path-note'>"
-        f"<b>URL Data path:</b> {PATH_URL_CSV}<br>"
-        f"<b>Store Data path:</b> {PATH_STORE_CSV}"
+        # f"<b>URL Data path:</b> {PATH_URL_CSV}<br>"
+        # f"<b>Store Data path:</b> {PATH_STORE_CSV}"
         f"</div>", unsafe_allow_html=True
     )
 
@@ -200,7 +200,7 @@ def main():
         else: st.metric("Avg Longitude", "—")
 
     # Map
-    st.markdown("### 📍 Map (Green = URL Data, Blue = Store Data)")
+    st.markdown("### 📍 Gerzenys store Data")
     with st.spinner("Rendering map..."):
         fmap = build_map(
             url_df, store_df, cluster=cluster, fast_csv=fast_csv,
